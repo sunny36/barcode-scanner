@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Bluetooth barcode scanner PWA">
+
+  <!-- PWA / iOS standalone -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Barcode Scanner">
+  <meta name="theme-color" content="#3b82f6">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <title>Barcode Scanner</title>
+</head>
+<body>
+
+  <header class="app-header">
+    <span class="app-title">Barcode Scanner</span>
+    <span class="status-badge" id="status-badge">Ready</span>
+  </header>
+
+  <main class="app-main">
+
+    <section class="scan-section" aria-label="Last scan result">
+      <h2 class="section-label">Last Scan</h2>
+
+      <div class="hero-card" id="hero-card">
+        <div class="hero-barcode" id="hero-barcode" aria-live="assertive" aria-atomic="true">
+          —
+        </div>
+        <div class="hero-meta" id="hero-meta"></div>
+      </div>
+
+      <div class="pulse-container" id="pulse-container" aria-hidden="true">
+        <div class="pulse-dot"></div>
+        <div class="pulse-ring"></div>
+      </div>
+    </section>
+
+    <section class="history-section" aria-label="Scan history">
+      <div class="history-header">
+        <h2 class="section-label">Recent Scans</h2>
+        <span class="total-badge" id="total-badge">Total: 0</span>
+      </div>
+
+      <ul class="history-list" id="history-list" aria-label="Recent scan history">
+        <li class="history-empty">No scans yet</li>
+      </ul>
+
+      <button class="clear-btn" id="clear-btn" type="button">Clear History</button>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
